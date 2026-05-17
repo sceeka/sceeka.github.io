@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sahit Ceeka — SWE / Backend Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d0f14;--bg2:#151820;--bg3:#1c2030;--bg4:#222639;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --text:#f0f2f8;--text2:#8b90a8;--text3:#565c78;
+  --accent:#4f7cff;--accent2:#7c5fff;
+  --accent-bg:rgba(79,124,255,0.10);--accent-border:rgba(79,124,255,0.25);
+  --green:#22d87a;--green-bg:rgba(34,216,122,0.10);--green-border:rgba(34,216,122,0.25);
+  --amber:#ffb83f;--amber-bg:rgba(255,184,63,0.10);
+  --red:#ff5f5f;--purple:#a78bfa;--purple-bg:rgba(167,139,250,0.10);
+  --mono:'JetBrains Mono',monospace;--sans:'Inter',sans-serif;
+  --r:10px;--rl:16px;--rxl:24px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(13,15,20,0.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-logo{font-size:15px;font-weight:600;color:var(--text);letter-spacing:-0.01em}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font-size:13px;color:var(--text2);transition:color 0.15s}
+.nav-links a:hover{color:var(--text);text-decoration:none}
+.nav-cta{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:12px;font-weight:600;padding:8px 18px;border-radius:100px;text-decoration:none;transition:opacity 0.15s}
+.nav-cta:hover{opacity:0.85;text-decoration:none}
+
+.hero{padding:96px 48px 80px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;max-width:1200px}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.85)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes typeIn{from{width:0}to{width:100%}}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--accent-bg);border:1px solid var(--accent-border);color:var(--accent);font-size:12px;font-weight:500;font-family:var(--mono);padding:5px 14px;border-radius:100px;margin-bottom:28px}
+.pulse-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s ease-in-out infinite}
+.hero h1{font-size:clamp(30px,4vw,50px);font-weight:300;letter-spacing:-0.04em;line-height:1.1;margin-bottom:24px}
+.hero h1 .hl{font-weight:700;background:linear-gradient(135deg,var(--accent),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:15px;color:var(--text2);line-height:1.8;margin-bottom:36px}
+.hero-stats{display:flex;gap:28px;margin-bottom:36px;flex-wrap:wrap;align-items:center}
+.hstat-val{font-size:26px;font-weight:700;font-family:var(--mono);letter-spacing:-0.03em}
+.hstat-val.g{color:var(--green)}
+.hstat-lbl{font-size:11px;color:var(--text3);margin-top:2px}
+.hdiv{width:1px;background:var(--border2);height:36px}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn-grad{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:12px 26px;border-radius:var(--r);font-size:14px;font-weight:600;text-decoration:none;transition:opacity 0.15s}
+.btn-grad:hover{opacity:.85;text-decoration:none}
+.terminal{background:#090b0f;border:1px solid var(--border2);border-radius:var(--rl);overflow:hidden;font-family:var(--mono);font-size:12.5px;line-height:1.85}
+.term-bar{background:#1a1d26;padding:12px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border)}
+.term-dot{width:10px;height:10px;border-radius:50%}
+.term-title{font-size:11px;color:var(--text3);margin-left:auto;margin-right:auto}
+.term-body{padding:20px 22px;overflow-x:auto}
+.t-comment{color:#4a5068}
+.t-key{color:#6fb3d2}
+.t-str{color:#98d98e}
+.t-fn{color:#e8a870}
+.t-num{color:#ffb83f}
+.t-out{color:#22d87a}
+.t-prompt{color:#565c78}
+.t-cursor{display:inline-block;width:8px;height:14px;background:var(--accent);vertical-align:middle;animation:blink 1s step-end infinite}
+
+.about-section{padding:72px 48px;border-bottom:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.about-left{}
+.about-right{}
+.about-bio{font-size:15px;color:var(--text2);line-height:1.85;margin-bottom:24px}
+.about-bio strong{color:var(--text);font-weight:600}
+.about-links{display:flex;gap:10px;flex-wrap:wrap}
+.about-link{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text2);background:var(--bg2);border:1px solid var(--border);padding:8px 14px;border-radius:var(--r);text-decoration:none;transition:all 0.15s}
+.about-link:hover{color:var(--text);border-color:var(--border2);background:var(--bg3);text-decoration:none}
+.exp-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:20px;margin-bottom:10px;transition:border-color 0.2s}
+.exp-card:hover{border-color:var(--accent-border)}
+.exp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+.exp-role{font-size:14px;font-weight:600;color:var(--text)}
+.exp-date{font-size:11px;font-family:var(--mono);color:var(--text3);white-space:nowrap;margin-top:2px}
+.exp-company{font-size:13px;color:var(--accent);margin-bottom:6px}
+.exp-desc{font-size:12px;color:var(--text2);line-height:1.6}
+.btn-ghost{background:transparent;color:var(--text2);padding:12px 26px;border-radius:var(--r);font-size:14px;border:1px solid var(--border2);text-decoration:none;transition:all 0.15s;cursor:pointer;font-family:var(--sans)}
+.btn-ghost:hover{color:var(--text);background:var(--bg3);border-color:var(--border2);text-decoration:none}
+
+section{padding:72px 48px;border-bottom:1px solid var(--border)}
+.eyebrow{font-size:11px;font-weight:500;font-family:var(--mono);letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+section h2{font-size:26px;font-weight:600;letter-spacing:-0.03em;margin-bottom:8px}
+.sec-sub{font-size:15px;color:var(--text2);margin-bottom:36px}
+
+.recruiter-box{background:linear-gradient(135deg,rgba(79,124,255,.08),rgba(124,95,255,.08));border:1px solid var(--accent-border);border-radius:var(--rl);padding:20px 24px;margin-bottom:36px;display:flex;gap:14px;align-items:flex-start}
+.r-icon{font-size:20px;flex-shrink:0;margin-top:2px}
+.r-text{font-size:14px;color:var(--text);line-height:1.7}
+.r-text strong{color:var(--accent);font-weight:600}
+
+.pipeline{display:flex;align-items:center;overflow-x:auto;padding-bottom:8px;gap:0}
+.pipe-step{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:16px 18px;min-width:128px;text-align:center;flex-shrink:0;transition:border-color 0.2s}
+.pipe-step:hover{border-color:var(--accent-border)}
+.p-icon{font-size:22px;margin-bottom:8px}
+.p-name{font-size:12px;font-weight:600;color:var(--text)}
+.p-tech{font-size:10px;color:var(--text3);margin-top:3px;font-family:var(--mono)}
+.p-sep{padding:0 8px;color:var(--text3);font-size:18px;flex-shrink:0}
+
+.metrics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:36px}
+.metric{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:20px 16px;text-align:center;transition:border-color 0.2s}
+.metric:hover{border-color:var(--border2)}
+.m-val{font-size:32px;font-weight:700;font-family:var(--mono);letter-spacing:-0.04em;line-height:1}
+.m-val.g{color:var(--green)}.m-val.a{color:var(--amber)}
+.m-lbl{font-size:12px;color:var(--text2);margin-top:8px;line-height:1.4}
+
+.bar-group{margin-bottom:20px}
+.bar-title{font-size:12px;font-family:var(--mono);color:var(--text3);margin-bottom:8px}
+.bar-row{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.bar-lbl{font-size:11px;color:var(--text3);width:55px;text-align:right;flex-shrink:0;font-family:var(--mono)}
+.bar-track{flex:1;background:var(--bg3);border-radius:4px;height:22px;overflow:hidden;border:1px solid var(--border)}
+.bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding:0 10px;font-size:11px;font-weight:600;font-family:var(--mono)}
+.bf-kg{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)}
+.bf-base{background:var(--bg4);color:var(--text3)}
+
+.screenshot-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sc-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;transition:border-color 0.2s,transform 0.2s;cursor:pointer}
+.sc-card:hover{border-color:var(--accent-border);transform:translateY(-3px)}
+.sc-card img{width:100%;display:block;border-bottom:1px solid var(--border)}
+.sc-caption{padding:16px}
+.sc-tag{font-size:10px;font-weight:600;font-family:var(--mono);letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:5px}
+.sc-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:5px}
+.sc-desc{font-size:12px;color:var(--text2);line-height:1.55}
+
+.perf-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rxl);padding:32px;display:flex;align-items:center;gap:40px;flex-wrap:wrap;margin-bottom:24px}
+.perf-side{text-align:center;flex:1;min-width:100px}
+.perf-num{font-size:44px;font-weight:700;font-family:var(--mono);letter-spacing:-0.04em}
+.perf-num.bad{color:var(--red)}.perf-num.good{color:var(--green)}
+.perf-lbl{font-size:12px;color:var(--text2);margin-top:6px;line-height:1.5}
+.perf-arrow{font-size:24px;color:var(--text3)}
+.perf-badge{display:inline-block;background:var(--green-bg);color:var(--green);border:1px solid var(--green-border);font-size:12px;font-weight:600;font-family:var(--mono);padding:4px 12px;border-radius:100px;margin-top:10px}
+
+.code-block{background:#090b0f;border:1px solid var(--border);border-radius:var(--rl);padding:28px;font-family:var(--mono);font-size:13px;line-height:1.9;overflow-x:auto}
+.cc{color:#4a5068}.ck{color:#6fb3d2}.cs{color:#98d98e}.cf{color:#e8a870}.cn{color:#c9a8ff}
+
+.tech-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.tech-tag{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:10px 14px;font-size:13px;display:flex;align-items:center;gap:8px;transition:border-color 0.15s}
+.tech-tag:hover{border-color:var(--border2)}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+.hc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:32px}
+.hc{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:24px}
+.hc-icon{font-size:24px;margin-bottom:12px}
+.hc-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:6px}
+.hc-desc{font-size:13px;color:var(--text2);line-height:1.6}
+
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:24px}
+.cc-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:22px;display:flex;flex-direction:column;gap:12px;transition:border-color 0.2s}
+.cc-card:hover{border-color:var(--accent-border)}
+.cc-icon{width:38px;height:38px;border-radius:var(--r);background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:18px}
+.cc-lbl{font-size:10px;font-weight:600;font-family:var(--mono);color:var(--text3);text-transform:uppercase;letter-spacing:0.1em}
+.cc-val{font-size:13px;font-weight:500;color:var(--text);word-break:break-all}
+.cc-actions{display:flex;gap:6px;margin-top:auto}
+.cc-btn{font-size:12px;padding:6px 12px;border-radius:6px;background:transparent;color:var(--text2);border:1px solid var(--border2);cursor:pointer;font-family:var(--sans);display:flex;align-items:center;gap:4px;text-decoration:none;transition:all 0.12s}
+.cc-btn:hover{background:var(--bg3);color:var(--text);border-color:var(--accent-border);text-decoration:none}
+.cc-btn.copied{color:var(--green);border-color:var(--green-border);background:var(--green-bg)}
+
+.avail-bar{background:var(--green-bg);border:1px solid var(--green-border);border-radius:var(--rl);padding:20px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.avail-dot{width:10px;height:10px;border-radius:50%;background:var(--green);flex-shrink:0;animation:pulse 2s ease-in-out infinite}
+.avail-text{font-size:14px;font-weight:600;color:var(--green)}
+.avail-sub{font-size:13px;color:var(--text2);margin-left:auto}
+
+footer{padding:32px 48px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text3);flex-wrap:wrap;gap:8px;border-top:1px solid var(--border)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero>*{animation:fadeUp 0.6s ease both}
+.hero-eyebrow{animation-delay:.05s}.hero h1{animation-delay:.12s}.hero-sub{animation-delay:.18s}.hero-stats{animation-delay:.22s}.hero-btns{animation-delay:.28s}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;gap:40px}
+  .about-section{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  nav{padding:0 20px}.nav-links{display:none}
+  .hero,section,.about-section{padding-left:20px;padding-right:20px}.hero{padding-top:60px}
+  footer{padding:20px}.screenshot-grid{grid-template-columns:1fr}
+  .perf-box{gap:20px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Sahit Ceeka</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#demo">Live Demo</a>
+    <a href="#results">Results</a>
+    <a href="#finsavvys">Projects</a>
+    <a href="#stack">Stack</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="mailto:sahitgoud@gmail.com" class="nav-cta">Hire me ↗</a>
+</nav>
+
+<div class="hero">
+  <!-- LEFT: text -->
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="pulse-dot"></div>
+      Available · Graduated May 2026 · UNC Charlotte
+    </div>
+    <h1>Backend engineer who builds <span class="hl">AI systems</span> that actually work</h1>
+    <p class="hero-sub">I built DARA — a production AI autograding platform serving 800+ graduate students at UNC Charlotte. Full pipeline: OCR → Knowledge Graph RAG → LLM grading → RAGAS evaluation. On-prem, zero API cost, 1.00 score correlation with human TAs.</p>
+
+    <div class="hero-stats">
+      <div>
+        <div class="hstat-val g">0.94</div>
+        <div class="hstat-lbl">Feedback precision</div>
+      </div>
+      <div class="hdiv"></div>
+      <div>
+        <div class="hstat-val g">1.00</div>
+        <div class="hstat-lbl">Score correlation</div>
+      </div>
+      <div class="hdiv"></div>
+      <div>
+        <div class="hstat-val">815</div>
+        <div class="hstat-lbl">Submissions evaluated</div>
+      </div>
+      <div class="hdiv"></div>
+      <div>
+        <div class="hstat-val">95%</div>
+        <div class="hstat-lbl">Perf. improvement</div>
+      </div>
+    </div>
+
+    <div class="hero-btns">
+      <a href="https://github.com/qiongcheng5/Dara_UI_Autograding" target="_blank" class="btn-grad">View on GitHub ↗</a>
+      <a href="#demo" class="btn-ghost">See it in action</a>
+      <a href="mailto:sahitgoud@gmail.com" class="btn-ghost">Contact me</a>
+    </div>
+  </div>
+
+  <!-- RIGHT: terminal card -->
+  <div class="terminal">
+    <div class="term-bar">
+      <div class="term-dot" style="background:#ff5f57"></div>
+      <div class="term-dot" style="background:#febc2e"></div>
+      <div class="term-dot" style="background:#28c840"></div>
+      <div class="term-title">dara_kg_pipeline.py</div>
+    </div>
+    <div class="term-body">
+<span class="t-comment"># KG retrieval — O(n) set intersection</span>
+<span class="t-key">def</span> <span class="t-fn">retrieve_kg_context</span>(question, course_id):
+
+  tokens = <span class="t-fn">tokenize</span>(question)  <span class="t-comment"># unigrams + bigrams</span>
+  token_set = <span class="t-fn">set</span>(tokens)
+
+  <span class="t-comment"># match against 47,171 concept triples</span>
+  matches = [
+    row <span class="t-key">for</span> row <span class="t-key">in</span> kg_rows
+    <span class="t-key">if</span> token_set &amp; concept_sets[row[<span class="t-str">'id'</span>]]
+  ]
+
+  <span class="t-comment"># score by relationship type</span>
+  weights = {
+    <span class="t-str">'subclassOf'</span>: <span class="t-num">3</span>, <span class="t-str">'hasPart'</span>: <span class="t-num">2</span>,
+    <span class="t-str">'relatedTo'</span>: <span class="t-num">1</span>, <span class="t-str">'bigram'</span>: <span class="t-num">+2</span>
+  }
+  ranked = <span class="t-fn">sorted</span>(matches, key=score_fn, reverse=<span class="t-key">True</span>)
+
+  <span class="t-key">return</span> ranked[:<span class="t-num">10</span>]  <span class="t-comment"># top-k concepts</span>
+
+<span class="t-comment">─────────────────────────────────────</span>
+<span class="t-prompt">$</span> python grade.py --submission 815
+
+<span class="t-out">✓ OCR extracted   →  2,847 chars</span>
+<span class="t-out">✓ KG retrieval    →  10 concepts (17s)</span>
+<span class="t-out">✓ Prompt built    →  1,240 tokens</span>
+<span class="t-out">✓ llama3.1 graded →  8.5 / 10.0</span>
+<span class="t-out">✓ Feedback saved  →  4 criteria</span>
+<span class="t-out">✓ Score corr.     →  1.00  <span class="t-cursor"></span></span>
+    </div>
+  </div>
+</div>
+
+<section class="about-section" id="about">
+  <div class="about-left">
+    <div class="eyebrow">About me</div>
+    <h2 style="font-size:26px;font-weight:600;letter-spacing:-0.03em;margin-bottom:20px">CS grad who builds things that ship</h2>
+    <p class="about-bio">I'm <strong>Sahit Ceeka</strong> — MS Computer Science (GPA 3.9) from UNC Charlotte, graduating May 2026, with 2+ years of experience designing and building scalable distributed systems in Java, Python, and AWS. I own the full code lifecycle: design, build, ship, measure.</p>
+    <p class="about-bio">At <strong>Startek</strong> I decomposed monolithic services into microservices with Java and Spring Boot — improving system performance by 40%, reducing deployment time by 60%, and increasing throughput by 30% with RabbitMQ async processing. At <strong>UNC Charlotte</strong> I built DARA, an AI autograding platform that achieved 1.00 score correlation with human TAs across 815 submissions.</p>
+    <p class="about-bio">I'm looking for <strong>SWE or backend engineering roles</strong> focused on distributed systems, AI infrastructure, or automation tooling. I care about correctness, observability, and systems that hold up under real load.</p>
+    <div class="about-links">
+      <a class="about-link" href="mailto:sahitgoud@gmail.com">✉ sahitgoud@gmail.com</a>
+      <a class="about-link" href="https://www.linkedin.com/in/sahitceeka" target="_blank">🔗 LinkedIn</a>
+      <a class="about-link" href="https://github.com/qiongcheng5/Dara_UI_Autograding" target="_blank">💻 GitHub</a>
+    </div>
+  </div>
+
+  <div class="about-right">
+    <div class="eyebrow" style="margin-bottom:20px">Experience &amp; education</div>
+
+    <div class="exp-card">
+      <div class="exp-top">
+        <div class="exp-role">Research Assistant — Backend Systems (DARA)</div>
+        <div class="exp-date">Jan 2026 – Present</div>
+      </div>
+      <div class="exp-company">UNC Charlotte · Prof. Qiong Cheng</div>
+      <div class="exp-desc">Designed 4-layer distributed document processing pipeline: multimodal extraction → vector retrieval → LLM evaluation → structured output storage. 50+ concurrent submissions, zero data loss, published FIE 2025.</div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-top">
+        <div class="exp-role">Software Engineer</div>
+        <div class="exp-date">Jan 2023 – Dec 2024</div>
+      </div>
+      <div class="exp-company">Startek Technology</div>
+      <div class="exp-desc">Microservices in Java/Spring Boot — 40% perf improvement, 60% faster deployments via Jenkins CI/CD, 30% throughput increase with RabbitMQ. Built Redis caching layer, Kubernetes infra on AWS with Terraform. Processed 5M+ documents on GCP.</div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-top">
+        <div class="exp-role">Software Engineer Intern</div>
+        <div class="exp-date">Jul 2022 – Dec 2022</div>
+      </div>
+      <div class="exp-company">Cantilever Labs</div>
+      <div class="exp-desc">Full-stack with React.js, Node.js/Express, PostgreSQL and MongoDB. 35% query improvement via indexing, 90% test coverage with Jest/Mocha/TDD, SSR with Next.js for 20% faster page loads.</div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-top">
+        <div class="exp-role">M.S. Computer Science · GPA 3.9</div>
+        <div class="exp-date">Graduating May 2026</div>
+      </div>
+      <div class="exp-company">University of North Carolina at Charlotte</div>
+      <div class="exp-desc">Concentration: Data Science. Coursework: Distributed Systems, Software System Design, Database Systems, Cloud Computing, Algorithms &amp; Data Structures, Operating Systems.</div>
+    </div>
+  </div>
+</section>
+
+<section id="pipeline">
+  <div class="eyebrow">System Architecture</div>
+  <h2>End-to-end grading pipeline</h2>
+  <p class="sec-sub">Six stages, fully automated — from student PDF upload to per-criterion feedback in under 2 minutes.</p>
+
+  <div class="recruiter-box">
+    <div class="r-icon">💡</div>
+    <div class="r-text"><strong>Why this matters for a SWE role:</strong> This isn't a script that calls an API. I designed the async job queue, the KG retrieval layer, the evaluation framework, and the full database schema — then proved it worked with rigorous metrics across 815 real student submissions.</div>
+  </div>
+
+  <div class="pipeline">
+    <div class="pipe-step"><div class="p-icon">📄</div><div class="p-name">Student upload</div><div class="p-tech">PDF / Audio / Text</div></div>
+    <div class="p-sep">→</div>
+    <div class="pipe-step"><div class="p-icon">🔍</div><div class="p-name">OCR extract</div><div class="p-tech">Tesseract + PyMuPDF</div></div>
+    <div class="p-sep">→</div>
+    <div class="pipe-step"><div class="p-icon">🕸️</div><div class="p-name">KG retrieval</div><div class="p-tech">47k concepts · O(n)</div></div>
+    <div class="p-sep">→</div>
+    <div class="pipe-step"><div class="p-icon">🤖</div><div class="p-name">LLM grading</div><div class="p-tech">llama3.1 via Ollama</div></div>
+    <div class="p-sep">→</div>
+    <div class="pipe-step"><div class="p-icon">📊</div><div class="p-name">Evaluation</div><div class="p-tech">SBERT · RAGAS</div></div>
+    <div class="p-sep">→</div>
+    <div class="pipe-step"><div class="p-icon">💬</div><div class="p-name">Feedback chat</div><div class="p-tech">llama3.2 chatbot</div></div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="eyebrow">Live Product</div>
+  <h2>See DARA in action</h2>
+  <p class="sec-sub">Running live at UNC Charlotte. Real students, real submissions, real grades — not a prototype or mockup.</p>
+
+  <div class="screenshot-grid">
+    <div class="sc-card">
+      <img src="1779057926462_image.png" alt="Student Dashboard" loading="lazy">
+      <div class="sc-caption">
+        <div class="sc-tag">Student Dashboard</div>
+        <div class="sc-title">Full submission management</div>
+        <div class="sc-desc">Real-time scores, submission history, and one-click access to feedback discussion, self-reflection, and interview practice.</div>
+      </div>
+    </div>
+
+    <div class="sc-card">
+      <img src="Screenshot_2026-05-17_at_6_45_47_PM.png" alt="Self Reflect Page" loading="lazy">
+      <div class="sc-caption">
+        <div class="sc-tag">Self-Reflection Engine</div>
+        <div class="sc-title">Metacognitive feedback loop</div>
+        <div class="sc-desc">Students reflect on their graded submission. llama3.2 scores the reflection 0–100 and returns strengths, weaknesses, and personalized improvement tips.</div>
+      </div>
+    </div>
+
+    <div class="sc-card">
+      <img src="Screenshot_2026-05-17_at_6_45_31_PM.png" alt="Feedback Assistant Chatbot" loading="lazy">
+      <div class="sc-caption">
+        <div class="sc-tag">AI Feedback Chatbot</div>
+        <div class="sc-title">Submission-aware assistant</div>
+        <div class="sc-desc">The chatbot knows the student's exact submission and grade. It answers "why did I lose points?" with rubric-aligned explanations — not generic responses.</div>
+      </div>
+    </div>
+
+    <div class="sc-card">
+      <img src="Screenshot_2026-05-17_at_6_46_08_PM.png" alt="Instructor Dashboard" loading="lazy">
+      <div class="sc-caption">
+        <div class="sc-tag">Instructor Dashboard</div>
+        <div class="sc-title">Real-time course analytics</div>
+        <div class="sc-desc">Live submission rates, at-risk student flags, per-assignment completion tracking, and full manual review/override control for any AI grade.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="eyebrow">Evaluation · 815 Submissions · Fall 2023</div>
+  <h2>Metrics that matter</h2>
+  <p class="sec-sub">Evaluated against manual TA ground truth using SBERT embeddings and cosine similarity — same framework as the published FIE 2025 paper.</p>
+
+  <div class="metrics-grid">
+    <div class="metric"><div class="m-val g">0.94</div><div class="m-lbl">Feedback precision vs TA ground truth</div></div>
+    <div class="metric"><div class="m-val g">1.00</div><div class="m-lbl">Score correlation with manual grading</div></div>
+    <div class="metric"><div class="m-val">815</div><div class="m-lbl">Submissions evaluated, Fall 2023</div></div>
+    <div class="metric"><div class="m-val a">770</div><div class="m-lbl">Auto-assessed Spring 2025</div></div>
+    <div class="metric"><div class="m-val">50+</div><div class="m-lbl">Concurrent users supported</div></div>
+    <div class="metric"><div class="m-val g">$0</div><div class="m-lbl">External API cost — fully local</div></div>
+  </div>
+
+  <div class="bar-group">
+    <div class="bar-title">// Feedback precision — KG-RAG vs no-KG baseline</div>
+    <div class="bar-row"><div class="bar-lbl">KG-RAG</div><div class="bar-track"><div class="bar-fill bf-kg" style="width:94%">0.94 ↑</div></div></div>
+    <div class="bar-row"><div class="bar-lbl">Baseline</div><div class="bar-track"><div class="bar-fill bf-base" style="width:41%">0.41</div></div></div>
+  </div>
+  <div class="bar-group">
+    <div class="bar-title">// Score correlation with TA grades</div>
+    <div class="bar-row"><div class="bar-lbl">KG-RAG</div><div class="bar-track"><div class="bar-fill bf-kg" style="width:100%">1.00 ↑</div></div></div>
+    <div class="bar-row"><div class="bar-lbl">Baseline</div><div class="bar-track"><div class="bar-fill bf-base" style="width:46%">0.46</div></div></div>
+  </div>
+</section>
+
+<section id="perf">
+  <div class="eyebrow">Performance Engineering</div>
+  <h2>Profiled, measured, fixed</h2>
+  <p class="sec-sub">I didn't guess at the bottleneck — I profiled it, identified the root cause, and redesigned the algorithm.</p>
+
+  <div class="perf-box">
+    <div class="perf-side">
+      <div class="perf-num bad">6 min</div>
+      <div class="perf-lbl">Before — O(n×k) nested loop<br>47,171 rows × every token</div>
+    </div>
+    <div class="perf-arrow">→</div>
+    <div class="perf-side">
+      <div class="perf-num good">17 sec</div>
+      <div class="perf-lbl">After — O(n) set intersection<br>single pass, precomputed sets</div>
+      <div><span class="perf-badge">95% faster</span></div>
+    </div>
+  </div>
+
+  <div class="code-block"><span class="cc"># Before: O(n×k) nested loop — 6 minutes per grading cycle</span>
+<span class="ck">for</span> row <span class="ck">in</span> kg_rows:                    <span class="cc"># 47,171 rows</span>
+    <span class="ck">for</span> token <span class="ck">in</span> question_tokens:         <span class="cc"># ~20 tokens per question</span>
+        <span class="ck">if</span> token <span class="ck">in</span> row[<span class="cs">'concept'</span>]:
+            matches.<span class="cf">append</span>(row)           <span class="cc"># ~940k comparisons</span>
+
+<span class="cc"># After: O(n) set intersection — 17 seconds</span>
+token_set = <span class="cn">set</span>(question_tokens)         <span class="cc"># build once</span>
+concept_sets = <span class="cf">precompute_sets</span>(kg_rows) <span class="cc"># @lru_cache</span>
+matches = [r <span class="ck">for</span> r <span class="ck">in</span> kg_rows <span class="ck">if</span> token_set &amp; concept_sets[r[<span class="cs">'id'</span>]]]</div>
+</section>
+
+<section id="stack">
+  <div class="eyebrow">Technical Depth</div>
+  <h2>What I built with</h2>
+  <p class="sec-sub">Every component chosen deliberately — no off-the-shelf autograder, no cloud LLM dependency.</p>
+
+  <div class="tech-grid">
+    <div class="tech-tag"><div class="dot" style="background:#4f7cff"></div>Java · Spring Boot</div>
+    <div class="tech-tag"><div class="dot" style="background:#4f7cff"></div>Python · Flask</div>
+    <div class="tech-tag"><div class="dot" style="background:#4f7cff"></div>Node.js · Express</div>
+    <div class="tech-tag"><div class="dot" style="background:#4f7cff"></div>TypeScript · React</div>
+    <div class="tech-tag"><div class="dot" style="background:#22d87a"></div>AWS (EC2, S3, Lambda)</div>
+    <div class="tech-tag"><div class="dot" style="background:#22d87a"></div>Docker · Kubernetes</div>
+    <div class="tech-tag"><div class="dot" style="background:#22d87a"></div>Terraform · Jenkins</div>
+    <div class="tech-tag"><div class="dot" style="background:#22d87a"></div>CI/CD · GitHub Actions</div>
+    <div class="tech-tag"><div class="dot" style="background:#ffb83f"></div>Celery · Redis · RabbitMQ</div>
+    <div class="tech-tag"><div class="dot" style="background:#ffb83f"></div>Kafka · ElasticSearch</div>
+    <div class="tech-tag"><div class="dot" style="background:#a78bfa"></div>MySQL · PostgreSQL · MongoDB</div>
+    <div class="tech-tag"><div class="dot" style="background:#a78bfa"></div>DynamoDB · Redis</div>
+    <div class="tech-tag"><div class="dot" style="background:#ff5f5f"></div>Knowledge Graph RAG</div>
+    <div class="tech-tag"><div class="dot" style="background:#ff5f5f"></div>SBERT · RAGAS · LLMs</div>
+    <div class="tech-tag"><div class="dot" style="background:#8b90a8"></div>JUnit · Jest · pytest · TDD</div>
+    <div class="tech-tag"><div class="dot" style="background:#8b90a8"></div>REST APIs · GraphQL · WebSockets</div>
+  </div>
+
+  <div class="hc-grid">
+    <div class="hc">
+      <div class="hc-icon">🧪</div>
+      <div class="hc-title">Built the evaluation infrastructure</div>
+      <div class="hc-desc">Not just the product — I built the framework to prove it worked. RAGAS-style metrics with SBERT across all 815 samples, with regression detection across model configs.</div>
+    </div>
+    <div class="hc">
+      <div class="hc-icon">🔒</div>
+      <div class="hc-title">FERPA-compliant by design</div>
+      <div class="hc-desc">Zero student data leaves the university network. All LLM inference runs locally via Ollama — no OpenAI, no Google APIs, no privacy risk.</div>
+    </div>
+    <div class="hc">
+      <div class="hc-icon">⚡</div>
+      <div class="hc-title">Async at scale</div>
+      <div class="hc-desc">Celery workers with Redis handle 50+ concurrent submissions without blocking the web server. Exponential backoff retry and dead letter queue for zero dropped jobs.</div>
+    </div>
+    <div class="hc">
+      <div class="hc-icon">📖</div>
+      <div class="hc-title">Published research — FIE 2025</div>
+      <div class="hc-desc">"Evaluating Handwritten and Multimodal, Free-Style Responses in Algorithms and Data Structures: A RAG-LLM-Based Feedback Framework." Dara &amp; Cheng, 2025.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FINSAVVYS PROJECT -->
+<section id="finsavvys" style="border-bottom:1px solid var(--border);padding:72px 48px">
+  <div class="eyebrow">Projects</div>
+  <h2 style="font-size:26px;font-weight:600;letter-spacing:-0.03em;margin-bottom:8px">FinSavvys — Agentic Financial Data Processing</h2>
+  <p class="sec-sub">Python · Node.js · React · PostgreSQL · pandas · scikit-learn · TailwindCSS</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px">
+    <div class="hc">
+      <div class="hc-icon">🔁</div>
+      <div class="hc-title">5-stage data pipeline</div>
+      <div class="hc-desc">Multi-format ingestion (PDF/CSV/XLSX) → pandas schema normalization → ML classification → API-based inference → structured output. Handles groceries, rent, utilities, entertainment categories reliably.</div>
+    </div>
+    <div class="hc">
+      <div class="hc-icon">🧠</div>
+      <div class="hc-title">ML model selection</div>
+      <div class="hc-desc">Benchmarked RandomForestClassifier and XGBoostClassifier on 5,389-entry dataset with 20 features. Identified accuracy ceiling, redesigned classification layer around API-based inference for reliable output.</div>
+    </div>
+    <div class="hc">
+      <div class="hc-icon">🔌</div>
+      <div class="hc-title">Stateless REST API backend</div>
+      <div class="hc-desc">Python processing engine connected to React/Node.js frontend. Isolated conversation state per session, structured JSON schema, concurrent multi-user support with no shared mutable state.</div>
+    </div>
+    <div class="hc">
+      <div class="hc-icon">✅</div>
+      <div class="hc-title">90% test coverage via TDD</div>
+      <div class="hc-desc">Enforced TDD discipline with Jest, Mocha, and pytest across the stack. Reusable microservice components reduced code duplication by 15% and ensured operational reliability.</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="eyebrow">Contact</div>
+  <h2>Let's build something together</h2>
+  <p class="sec-sub">Open to SWE and backend engineering roles. Charlotte, NC — open to remote and relocation.</p>
+
+  <div class="contact-grid">
+    <div class="cc-card">
+      <div class="cc-icon">✉️</div>
+      <div><div class="cc-lbl">Email</div><div class="cc-val">sahitgoud@gmail.com</div></div>
+      <div class="cc-actions">
+        <button class="cc-btn" onclick="copyText('sahitgoud@gmail.com',this)">⧉ Copy</button>
+        <a class="cc-btn" href="mailto:sahitgoud@gmail.com">Send ↗</a>
+      </div>
+    </div>
+    <div class="cc-card">
+      <div class="cc-icon">🔗</div>
+      <div><div class="cc-lbl">LinkedIn</div><div class="cc-val">linkedin.com/in/sahitceeka</div></div>
+      <div class="cc-actions">
+        <button class="cc-btn" onclick="copyText('https://www.linkedin.com/in/sahitceeka',this)">⧉ Copy</button>
+        <a class="cc-btn" href="https://www.linkedin.com/in/sahitceeka" target="_blank">Open ↗</a>
+      </div>
+    </div>
+    <div class="cc-card">
+      <div class="cc-icon">💻</div>
+      <div><div class="cc-lbl">GitHub</div><div class="cc-val">DARA project repo</div></div>
+      <div class="cc-actions">
+        <a class="cc-btn" href="https://github.com/qiongcheng5/Dara_UI_Autograding" target="_blank">View repo ↗</a>
+      </div>
+    </div>
+    <div class="cc-card">
+      <div class="cc-icon">📄</div>
+      <div><div class="cc-lbl">Resume</div><div class="cc-val">Available on request</div></div>
+      <div class="cc-actions">
+        <a class="cc-btn" href="mailto:sahitgoud@gmail.com?subject=Resume Request — Sahit Ceeka">Request ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="avail-bar">
+    <div class="avail-dot"></div>
+    <div class="avail-text">Available for full-time roles — Graduated May 2026</div>
+    <div class="avail-sub">Charlotte, NC · Open to remote &amp; relocation</div>
+  </div>
+</section>
+
+<footer>
+  <span>Sahit Ceeka · UNC Charlotte · M.S. Computer Science · Graduated May 2026</span>
+  <span>sahitgoud@gmail.com</span>
+</footer>
+
+<script>
+function copyText(text,btn){
+  navigator.clipboard.writeText(text).then(()=>{
+    const orig=btn.innerHTML;
+    btn.classList.add('copied');btn.innerHTML='✓ Copied';
+    setTimeout(()=>{btn.classList.remove('copied');btn.innerHTML=orig;},2000);
+  });
+}
+</script>
+</body>
+</html>
